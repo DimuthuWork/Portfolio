@@ -12,6 +12,11 @@
     ],
     "image": "images/skyshop-hub.jpg",
     "link": "https://github.com/DimuthuWork/Online-Shopping-Mall-SkyShop-Hub-",
+    "docs": {
+      "title": "Use Case Diagram & Case Scenarios",
+      "folder": "images/skyshop-usecases",
+      "pages": 13
+    },
     "details": "SkyShop Hub is an online shopping mall built with PHP and MySQL. Customers can sign up, browse products, manage a cart, place orders and send feedback. An admin dashboard manages users, products, orders and feedback."
   },
   {

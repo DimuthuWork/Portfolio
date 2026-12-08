@@ -43,13 +43,29 @@ function projectCard(p) {
       </article>`;
 }
 
-function projectDetail(p) {
+// Optional "docs" in projects.json: page images (01.jpg, 02.jpg ...) shown in a scrollable box
+function projectDocs(d) {
+  const pages = Array.from({ length: d.pages }, (_, i) => {
+    const src = `${d.folder}/${String(i + 1).padStart(2, "0")}.jpg`;
+    return `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${d.title}, page ${i + 1}" loading="lazy" width="1105" height="1430" /></a>`;
+  }).join("");
   return `
-      <h1 class="section-title">${p.title}</h1>
-      <div class="card-tools">${(p.tools || []).map((t) => `<span>${t}</span>`).join("")}</div>
+      <aside class="docs">
+        <h2>${d.title}</h2>
+        <div class="docs-scroll" tabindex="0">${pages}</div>
+        <p class="docs-hint">Scroll to read. Click a page to enlarge it.</p>
+      </aside>`;
+}
+
+function projectDetail(p) {
+  const main = `
       ${p.image ? `<img src="${p.image}" alt="${p.title}" />` : ""}
       <p>${p.details || p.description}</p>
       ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub &rarr;</a>` : ""}`;
+  return `
+      <h1 class="section-title">${p.title}</h1>
+      <div class="card-tools">${(p.tools || []).map((t) => `<span>${t}</span>`).join("")}</div>
+      ${p.docs ? `<div class="detail-grid"><div>${main}</div>${projectDocs(p.docs)}</div>` : main}`;
 }
 
 async function loadProjects() {
@@ -66,6 +82,7 @@ async function loadProjects() {
       const id = new URLSearchParams(location.search).get("id");
       const p = projects.find((x) => x.id === id);
       if (p) document.title = `${p.title} | Dimuthu Ekanayaka`;
+      detail.classList.toggle("has-docs", Boolean(p && p.docs));
       detail.innerHTML = p ? projectDetail(p) : "<p>Project not found.</p>";
     }
   } catch (err) {
