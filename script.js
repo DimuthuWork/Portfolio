@@ -47,7 +47,7 @@ function projectCard(p) {
 function projectDocs(d) {
   const pages = Array.from({ length: d.pages }, (_, i) => {
     const src = `${d.folder}/${String(i + 1).padStart(2, "0")}.jpg?v=2`; // change v when page images are replaced
-    return `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${d.title}, page ${i + 1}" loading="lazy" width="1105" height="1430" /></a>`;
+    return `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${d.title}, page ${i + 1}" loading="lazy" width="1105" height="${d.height || 1430}" /></a>`;
   }).join("");
   return `
       <aside class="docs">
@@ -61,7 +61,8 @@ function projectDetail(p) {
   const main = `
       ${p.image ? `<img src="${p.image}" alt="${p.title}" />` : ""}
       <p>${p.details || p.description}</p>
-      ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub &rarr;</a>` : ""}`;
+      ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub &rarr;</a>` : ""}
+      ${p.pdf ? `<a class="btn" href="${p.pdf}" target="_blank" rel="noopener">View PDF Report &rarr;</a>` : ""}`;
   const head = `
       <h1 class="section-title">${p.title}</h1>
       <div class="card-tools">${(p.tools || []).map((t) => `<span>${t}</span>`).join("")}</div>`;

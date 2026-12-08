@@ -20,6 +20,29 @@
     "details": "SkyShop Hub is an online shopping mall website. It was my university group project in Year 1, Semester 2, done by a team of 5 members.\n\nIt is built with HTML, CSS, JavaScript, PHP and MySQL. Customers can sign up, browse products, manage a cart, place orders and send feedback. An admin dashboard manages users, products, orders and feedback.\n\nMy part: Marketing Manager. I created the Marketing Manager section of the use case diagram and wrote two use case scenarios: monthly report analysis and advertising campaign management."
   },
   {
+    "id": "linux-network-security",
+    "title": "Linux Basics, Network Services and Security with Kali Linux",
+    "description": "A hands-on Kali Linux lab covering Linux commands, DHCP, DNS and NTP servers, SSH and iptables firewall rules.",
+    "tools": [
+      "Kali Linux",
+      "VirtualBox",
+      "Bash",
+      "iptables",
+      "SSH",
+      "BIND9"
+    ],
+    "image": "images/snp-linux.jpg",
+    "link": "",
+    "pdf": "docs/Linux-Basics-Network-Services-and-Security.pdf",
+    "docs": {
+      "title": "Project Report",
+      "folder": "images/snp-linux-report",
+      "pages": 24,
+      "height": 1563
+    },
+    "details": "This was my individual assignment for the Systems and Network Programming (IE2012) module in Year 2, Semester 1 at SLIIT.\n\nI set up Kali Linux in a VirtualBox virtual machine and worked through the basics of the Linux command line: navigation, file handling, system information and user management.\n\nI then installed and configured three network services: a DHCP server, a BIND9 DNS server and an NTP client. I also wrote a simple Bash shell script.\n\nFor security, I installed and configured an SSH server and used iptables to build firewall rules: default policies, web server ports, SSH access from a trusted IP, ping, and limiting a printer port (9100) to the local network. The report ends with best practices for securing network interfaces."
+  },
+  {
     "id": "network-vulnerability-scanner",
     "title": "Network Vulnerability Scanner",
     "description": "A Python tool that scans a network for open ports and common misconfigurations.",
