@@ -138,6 +138,16 @@ ul { list-style: none; }
 .card-link { color: var(--accent); font-weight: 500; }
 .card-link:hover { text-decoration: underline; }
 
+.card-img { display: flex; }
+.all-btn { margin-top: 40px; }
+
+/* Projects pages */
+.page { padding-top: 130px; min-height: 85vh; border-top: 0; }
+.detail { max-width: 760px; margin-top: 32px; }
+.detail .section-title { margin-bottom: 20px; }
+.detail img { width: 100%; border-radius: 18px; margin-bottom: 24px; }
+.detail p { color: var(--muted); font-size: 1.1rem; margin-bottom: 32px; white-space: pre-line; }
+
 /* Contact */
 .contact-note { color: var(--muted); margin: -24px 0 40px; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }

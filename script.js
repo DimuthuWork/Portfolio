@@ -23,36 +23,57 @@ function observeReveals() {
 
 // ===== Load projects from projects.json =====
 // To add a project: just add a new entry in projects.json. No code changes needed.
+// "id" must be unique: it becomes the page address, e.g. project.html?id=home-lab-soc
+function projectCard(p) {
+  const url = `project.html?id=${encodeURIComponent(p.id)}`;
+  return `
+      <article class="card reveal">
+        <a class="card-img" href="${url}">
+          ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" />` : p.title.charAt(0)}
+        </a>
+        <div class="card-body">
+          <h3><a href="${url}">${p.title}</a></h3>
+          <p>${p.description}</p>
+          <div class="card-tools">${(p.tools || []).map((t) => `<span>${t}</span>`).join("")}</div>
+          <a class="card-link" href="${url}">View Details &rarr;</a>
+        </div>
+      </article>`;
+}
+
+function projectDetail(p) {
+  return `
+      <h1 class="section-title">${p.title}</h1>
+      <div class="card-tools">${(p.tools || []).map((t) => `<span>${t}</span>`).join("")}</div>
+      ${p.image ? `<img src="${p.image}" alt="${p.title}" />` : ""}
+      <p>${p.details || p.description}</p>
+      ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub &rarr;</a>` : ""}`;
+}
+
 async function loadProjects() {
   const grid = document.getElementById("projectGrid");
+  const detail = document.getElementById("projectDetail");
+  const target = grid || detail;
+  if (!target) return;
   try {
     const res = await fetch("projects.json");
     const projects = await res.json();
-    grid.innerHTML = projects
-      .map(
-        (p) => `
-      <article class="card reveal">
-        <div class="card-img">
-          ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" />` : p.title.charAt(0)}
-        </div>
-        <div class="card-body">
-          <h3>${p.title}</h3>
-          <p>${p.description}</p>
-          <div class="card-tools">${(p.tools || []).map((t) => `<span>${t}</span>`).join("")}</div>
-          ${p.link ? `<a class="card-link" href="${p.link}" target="_blank" rel="noopener">View Project &rarr;</a>` : ""}
-        </div>
-      </article>`
-      )
-      .join("");
+    if (grid) {
+      grid.innerHTML = projects.map(projectCard).join("");
+    } else {
+      const id = new URLSearchParams(location.search).get("id");
+      const p = projects.find((x) => x.id === id);
+      if (p) document.title = `${p.title} | Dimuthu Ekanayaka`;
+      detail.innerHTML = p ? projectDetail(p) : "<p>Project not found.</p>";
+    }
   } catch (err) {
-    grid.innerHTML =
+    target.innerHTML =
       "<p>Could not load projects. Open this site with VS Code Live Server (not by double-clicking the file).</p>";
   }
   observeReveals();
 }
 
 // ===== Contact form (opens the visitor's email app) =====
-document.getElementById("contactForm").addEventListener("submit", (e) => {
+document.getElementById("contactForm")?.addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("name").value;
   const email = document.getElementById("email").value;

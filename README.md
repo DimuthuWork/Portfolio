@@ -12,7 +12,9 @@ A dark, space-themed personal portfolio for a cyber security undergraduate stude
 ## Project structure
 ```
 space-portfolio/
-├── index.html      # page content
+├── index.html      # home page
+├── projects.html   # all projects page
+├── project.html    # single project page (?id=...)
 ├── style.css       # theme, colors and fonts (edit the :root variables)
 ├── script.js       # menu, animations, project loader, contact form
 ├── projects.json   # your projects list
@@ -30,7 +32,7 @@ The project list is loaded with `fetch`, so open the site through a local server
 ## Customize
 - **Name, bio, skills:** edit `index.html` (look for the `EDIT` comments)
 - **Colors and fonts:** edit the `:root` block at the top of `style.css`
-- **Projects:** add an entry to `projects.json`
+- **Projects:** add an entry to `projects.json` with a unique `id` (`details` is the long text on the project page)
 - **Email:** change `your@email.com` in `index.html` and `script.js`
 
 
