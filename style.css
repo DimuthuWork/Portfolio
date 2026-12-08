@@ -150,8 +150,13 @@ ul { list-style: none; }
 
 /* Project documents (scrollable pages beside the screenshot) */
 .detail.has-docs { max-width: none; }
+.detail.has-docs .section-title { font-size: clamp(2rem, 3.2vw, 3.5rem); }
 .detail-grid { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 640px); justify-content: space-between; gap: 40px; align-items: start; }
-.docs h2 { font-family: var(--font-head); font-size: 1.4rem; margin-bottom: 16px; }
+.docs h2 {
+  font-family: var(--font-head); font-size: 1.6rem; margin-bottom: 20px;
+  /* same height as the project title, so the two titles line up */
+  min-height: calc(1.6 * clamp(2rem, 3.2vw, 3.5rem)); display: flex; align-items: center;
+}
 .docs-scroll {
   height: 75vh; min-height: 420px; overflow-y: auto; padding: 12px;
   background: var(--bg-soft); border: 1px solid var(--border); border-radius: 18px;
@@ -162,6 +167,7 @@ ul { list-style: none; }
 .detail .docs-hint { font-size: 0.85rem; margin: 10px 0 0; }
 @media (max-width: 1000px) {
   .detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .docs h2 { min-height: 0; }
 }
 
 /* Contact */

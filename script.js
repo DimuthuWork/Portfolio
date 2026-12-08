@@ -62,10 +62,11 @@ function projectDetail(p) {
       ${p.image ? `<img src="${p.image}" alt="${p.title}" />` : ""}
       <p>${p.details || p.description}</p>
       ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub &rarr;</a>` : ""}`;
-  return `
+  const head = `
       <h1 class="section-title">${p.title}</h1>
-      <div class="card-tools">${(p.tools || []).map((t) => `<span>${t}</span>`).join("")}</div>
-      ${p.docs ? `<div class="detail-grid"><div>${main}</div>${projectDocs(p.docs)}</div>` : main}`;
+      <div class="card-tools">${(p.tools || []).map((t) => `<span>${t}</span>`).join("")}</div>`;
+  // With documents, both titles start on the same line in two columns
+  return p.docs ? `<div class="detail-grid"><div>${head}${main}</div>${projectDocs(p.docs)}</div>` : head + main;
 }
 
 async function loadProjects() {
