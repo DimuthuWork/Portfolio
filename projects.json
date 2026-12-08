@@ -52,7 +52,7 @@
       "IAM",
       "Encryption"
     ],
-    "image": "images/cloud-security.jpg",
+    "image": "images/cloud-security.jpg?v=2",
     "link": "",
     "pdf": "docs/The-Evolution-and-Future-of-Cloud-Security.pdf",
     "docs": {
@@ -61,7 +61,7 @@
       "pages": 23,
       "height": 1563
     },
-    "details": "My individual assignment for the Introduction to Cyber Security (IE2022) module, Year 2 Semester 1 at SLIIT.\n\nThe report explains the basics of cloud security: the shared responsibility model, cloud service and deployment types, common threats, key protection practices, compliance rules and security tools.\n\nIt then follows how cloud security has changed over time, from mainframe computing and early networks to Zero Trust and AI-driven security today. It ends with future trends such as AI and machine learning, blockchain, homomorphic encryption, post-quantum cryptography and federated identity management."
+    "details": "The report explains the basics of cloud security: the shared responsibility model, cloud service and deployment types, common threats, key protection practices, compliance rules and security tools.\n\nIt then follows how cloud security has changed over time, from mainframe computing and early networks to Zero Trust and AI-driven security today. It ends with future trends such as AI and machine learning, blockchain, homomorphic encryption, post-quantum cryptography and federated identity management."
   },
   {
     "id": "network-vulnerability-scanner",
