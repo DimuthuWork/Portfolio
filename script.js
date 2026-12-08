@@ -75,7 +75,7 @@ async function loadProjects() {
   const target = grid || detail;
   if (!target) return;
   try {
-    const res = await fetch("projects.json");
+    const res = await fetch(`projects.json?t=${Date.now()}`);
     const projects = await res.json();
     if (grid) {
       grid.innerHTML = projects.map(projectCard).join("");
