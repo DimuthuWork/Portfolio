@@ -17,7 +17,7 @@
       "folder": "images/skyshop-usecases",
       "pages": 13
     },
-    "details": "SkyShop Hub is an online shopping mall built with PHP and MySQL. Customers can sign up, browse products, manage a cart, place orders and send feedback. An admin dashboard manages users, products, orders and feedback."
+    "details": "SkyShop Hub is an online shopping mall website. It was my university group project in Year 1, Semester 2, done by a team of 5 members.\n\nIt is built with HTML, CSS, JavaScript, PHP and MySQL. Customers can sign up, browse products, manage a cart, place orders and send feedback. An admin dashboard manages users, products, orders and feedback.\n\nMy part: Marketing Manager. I created the Marketing Manager section of the use case diagram and wrote two use case scenarios: monthly report analysis and advertising campaign management."
   },
   {
     "id": "network-vulnerability-scanner",
