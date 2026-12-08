@@ -40,7 +40,7 @@
       "pages": 24,
       "height": 1563
     },
-    "details": "My individual assignment for the Systems and Network Programming (IE2012) module, Year 2 Semester 1 at SLIIT.\n\nI set up Kali Linux in VirtualBox and practised basic Linux commands. I installed and configured DHCP, DNS (BIND9) and NTP services, wrote a simple Bash script, set up SSH and created iptables firewall rules to control network traffic. The report ends with five best practices for network interface security."
+    "details": "I set up Kali Linux in a VirtualBox virtual machine and worked through the basics of the Linux command line: navigation, file handling, system information and user management.\n\nI then installed and configured three network services: a DHCP server, a BIND9 DNS server and an NTP client. I also wrote a simple Bash shell script.\n\nFor security, I installed and configured an SSH server and used iptables to build firewall rules: default policies, web server ports, SSH access from a trusted IP, ping, and limiting a printer port (9100) to the local network. The report ends with best practices for securing network interfaces."
   },
   {
     "id": "network-vulnerability-scanner",
