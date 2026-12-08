@@ -1,3 +1,6 @@
+// Old links such as dimuthu.online/#projects go to the /projects page
+if (location.hash === "#projects") location.replace("/projects");
+
 // ===== Mobile menu =====
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
@@ -23,9 +26,9 @@ function observeReveals() {
 
 // ===== Load projects from projects.json =====
 // To add a project: just add a new entry in projects.json. No code changes needed.
-// "id" must be unique: it becomes the page address, e.g. project.html?id=home-lab-soc
+// "id" must be unique: it becomes the page address, e.g. /project?id=home-lab-soc
 function projectCard(p) {
-  const url = `project.html?id=${encodeURIComponent(p.id)}`;
+  const url = `/project?id=${encodeURIComponent(p.id)}`;
   return `
       <article class="card reveal">
         <a class="card-img" href="${url}">
