@@ -31,7 +31,7 @@
       "SSH",
       "BIND9"
     ],
-    "image": "images/snp-linux.jpg",
+    "image": "images/snp-linux.jpg?v=2",
     "link": "",
     "pdf": "docs/Linux-Basics-Network-Services-and-Security.pdf",
     "docs": {
