@@ -1,5 +1,20 @@
 [
   {
+    "id": "skyshop-hub",
+    "title": "SkyShop Hub",
+    "description": "An online shopping mall web app with a customer store and an admin dashboard.",
+    "tools": [
+      "PHP",
+      "MySQL",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "image": "images/skyshop-hub.jpg",
+    "link": "https://github.com/DimuthuWork/Online-Shopping-Mall-SkyShop-Hub-",
+    "details": "SkyShop Hub is an online shopping mall built with PHP and MySQL. Customers can sign up, browse products, manage a cart, place orders and send feedback. An admin dashboard manages users, products, orders and feedback."
+  },
+  {
     "id": "network-vulnerability-scanner",
     "title": "Network Vulnerability Scanner",
     "description": "A Python tool that scans a network for open ports and common misconfigurations.",
