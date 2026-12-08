@@ -1,7 +1,7 @@
 [
   {
     "id": "skyshop-hub",
-    "title": "SkyShop Hub",
+    "title": "SkyShop Hub Website",
     "description": "An online shopping mall web app with a customer store and an admin dashboard.",
     "tools": [
       "PHP",
