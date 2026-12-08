@@ -43,6 +43,27 @@
     "details": "I set up Kali Linux in a VirtualBox virtual machine and worked through the basics of the Linux command line: navigation, file handling, system information and user management.\n\nI then installed and configured three network services: a DHCP server, a BIND9 DNS server and an NTP client. I also wrote a simple Bash shell script.\n\nFor security, I installed and configured an SSH server and used iptables to build firewall rules: default policies, web server ports, SSH access from a trusted IP, ping, and limiting a printer port (9100) to the local network. The report ends with best practices for securing network interfaces."
   },
   {
+    "id": "cloud-security",
+    "title": "The Evolution and Future of Cloud Security",
+    "description": "A research report on how cloud security works, how it has changed over time and where it is heading next.",
+    "tools": [
+      "Cloud Security",
+      "Zero Trust",
+      "IAM",
+      "Encryption"
+    ],
+    "image": "images/cloud-security.jpg",
+    "link": "",
+    "pdf": "docs/The-Evolution-and-Future-of-Cloud-Security.pdf",
+    "docs": {
+      "title": "Project Report",
+      "folder": "images/cloud-security-report",
+      "pages": 23,
+      "height": 1563
+    },
+    "details": "My individual assignment for the Introduction to Cyber Security (IE2022) module, Year 2 Semester 1 at SLIIT.\n\nThe report explains the basics of cloud security: the shared responsibility model, cloud service and deployment types, common threats, key protection practices, compliance rules and security tools.\n\nIt then follows how cloud security has changed over time, from mainframe computing and early networks to Zero Trust and AI-driven security today. It ends with future trends such as AI and machine learning, blockchain, homomorphic encryption, post-quantum cryptography and federated identity management."
+  },
+  {
     "id": "network-vulnerability-scanner",
     "title": "Network Vulnerability Scanner",
     "description": "A Python tool that scans a network for open ports and common misconfigurations.",
