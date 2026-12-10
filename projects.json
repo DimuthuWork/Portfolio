@@ -64,6 +64,84 @@
     "details": "The report explains the basics of cloud security: the shared responsibility model, cloud service and deployment types, common threats, key protection practices, compliance rules and security tools.\n\nIt then follows how cloud security has changed over time, from mainframe computing and early networks to Zero Trust and AI-driven security today. It ends with future trends such as AI and machine learning, blockchain, homomorphic encryption, post-quantum cryptography and federated identity management."
   },
   {
+    "id": "bug-bounty-reports",
+    "title": "10 Bug Bounty & Vulnerability Research",
+    "description": "Ten web security reports on OPPO and Truecaller subdomains, covering misconfigurations, outdated libraries and data exposure.",
+    "tools": [
+      "Nmap",
+      "OWASP ZAP",
+      "Burp Suite",
+      "Netsparker",
+      "Nikto",
+      "curl"
+    ],
+    "image": "images/bug-bounty.jpg",
+    "link": "",
+    "reports": [
+      {
+        "title": "Weak Ciphers Enabled",
+        "target": "myoppo.com",
+        "risk": "Medium",
+        "pdf": "docs/bug-bounty/Report-01.pdf"
+      },
+      {
+        "title": "PII Disclosure",
+        "target": "www.oppo.com",
+        "risk": "High",
+        "pdf": "docs/bug-bounty/Report-02.pdf"
+      },
+      {
+        "title": "Missing X-Frame-Options Header",
+        "target": "sgtm-in.oppo.com",
+        "risk": "Low",
+        "pdf": "docs/bug-bounty/Report-03.pdf"
+      },
+      {
+        "title": "HSTS Policy Not Enabled",
+        "target": "assorted.downloads.oppo.com",
+        "risk": "Medium",
+        "pdf": "docs/bug-bounty/Report-04.pdf"
+      },
+      {
+        "title": "Missing Anti-clickjacking Header",
+        "target": "events.oppo.com",
+        "risk": "Medium",
+        "pdf": "docs/bug-bounty/Report-05.pdf"
+      },
+      {
+        "title": "CSP: script-src unsafe-inline",
+        "target": "bizengage.truecaller.com",
+        "risk": "Medium",
+        "pdf": "docs/bug-bounty/Report-06.pdf"
+      },
+      {
+        "title": "HSTS Errors and Warnings",
+        "target": "business-support.truecaller.com",
+        "risk": "Medium",
+        "pdf": "docs/bug-bounty/Report-07.pdf"
+      },
+      {
+        "title": "Out-of-date Version (Lodash)",
+        "target": "adsmanager.truecaller.com",
+        "risk": "Critical",
+        "pdf": "docs/bug-bounty/Report-08.pdf"
+      },
+      {
+        "title": "Out-of-date Version (Highcharts)",
+        "target": "support.truecaller.com",
+        "risk": "High",
+        "pdf": "docs/bug-bounty/Report-09.pdf"
+      },
+      {
+        "title": "Application Error Disclosure",
+        "target": "docs.truecaller.com",
+        "risk": "Medium",
+        "pdf": "docs/bug-bounty/Report-10.pdf"
+      }
+    ],
+    "details": "I wrote these ten bug bounty reports for the IE2062 Web Security module at SLIIT. I tested subdomains of two companies with public bug bounty programs: OPPO (reports 1 to 5) and Truecaller (reports 6 to 10).\n\nI used Nmap for reconnaissance and OWASP ZAP, Burp Suite, Netsparker and Nikto to find issues, then confirmed them by hand with curl, wget and the browser developer tools.\n\nThe findings include weak TLS ciphers, missing HSTS, clickjacking and Content Security Policy problems, personal data (PII) disclosure, verbose application errors, and outdated JavaScript libraries (Lodash and Highcharts) with known CVEs.\n\nEach report covers the vulnerability, the affected components, an impact assessment, steps to reproduce, a proof of concept and a proposed fix.\n\nRisk levels: 1 Critical, 2 High, 6 Medium, 1 Low."
+  },
+  {
     "id": "network-vulnerability-scanner",
     "title": "Network Vulnerability Scanner",
     "description": "A Python tool that scans a network for open ports and common misconfigurations.",

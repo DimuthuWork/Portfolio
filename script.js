@@ -57,10 +57,25 @@ function projectDocs(d) {
       </aside>`;
 }
 
+// Optional "reports" in projects.json: a list of PDF reports, each with a title, target, risk and pdf
+function projectReports(list) {
+  const rows = list.map((r, i) => `
+        <a class="report" href="${r.pdf}" target="_blank" rel="noopener">
+          <span class="report-num">${String(i + 1).padStart(2, "0")}</span>
+          <span class="report-info"><strong>${r.title}</strong><small>${r.target}</small></span>
+          <span class="risk risk-${r.risk.toLowerCase()}">${r.risk}</span>
+        </a>`).join("");
+  return `
+      <h2 class="reports-title">Reports</h2>
+      <div class="reports">${rows}</div>
+      <p class="docs-hint">Click a report to open the PDF.</p>`;
+}
+
 function projectDetail(p) {
   const main = `
       ${p.image ? `<img src="${p.image}" alt="${p.title}" />` : ""}
       <p>${p.details || p.description}</p>
+      ${p.reports ? projectReports(p.reports) : ""}
       ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub &rarr;</a>` : ""}
       ${p.pdf ? `<a class="btn" href="${p.pdf}" target="_blank" rel="noopener">View PDF Report &rarr;</a>` : ""}`;
   const head = `
