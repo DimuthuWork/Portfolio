@@ -66,23 +66,25 @@ function projectReports(list) {
           <span class="risk risk-${r.risk.toLowerCase()}">${r.risk}</span>
         </a>`).join("");
   return `
-      <h2 class="reports-title">Reports</h2>
-      <div class="reports">${rows}</div>
-      <p class="docs-hint">Click a report to open the PDF.</p>`;
+      <aside class="docs">
+        <h2>Reports</h2>
+        <div class="reports">${rows}</div>
+        <p class="docs-hint">Click a report to open the PDF.</p>
+      </aside>`;
 }
 
 function projectDetail(p) {
   const main = `
       ${p.image ? `<img src="${p.image}" alt="${p.title}" />` : ""}
       <p>${p.details || p.description}</p>
-      ${p.reports ? projectReports(p.reports) : ""}
       ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub &rarr;</a>` : ""}
       ${p.pdf ? `<a class="btn" href="${p.pdf}" target="_blank" rel="noopener">View PDF Report &rarr;</a>` : ""}`;
   const head = `
       <h1 class="section-title">${p.title}</h1>
       <div class="card-tools">${(p.tools || []).map((t) => `<span>${t}</span>`).join("")}</div>`;
   // With documents, both titles start on the same line in two columns
-  return p.docs ? `<div class="detail-grid"><div>${head}${main}</div>${projectDocs(p.docs)}</div>` : head + main;
+  const side = p.docs ? projectDocs(p.docs) : p.reports ? projectReports(p.reports) : "";
+  return side ? `<div class="detail-grid"><div>${head}${main}</div>${side}</div>` : head + main;
 }
 
 async function loadProjects() {
@@ -99,7 +101,7 @@ async function loadProjects() {
       const id = new URLSearchParams(location.search).get("id");
       const p = projects.find((x) => x.id === id);
       if (p) document.title = `${p.title} | Dimuthu Ekanayaka`;
-      detail.classList.toggle("has-docs", Boolean(p && p.docs));
+      detail.classList.toggle("has-docs", Boolean(p && (p.docs || p.reports)));
       detail.innerHTML = p ? projectDetail(p) : "<p>Project not found.</p>";
     }
   } catch (err) {
