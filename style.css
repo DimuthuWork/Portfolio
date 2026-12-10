@@ -95,7 +95,7 @@ ul { list-style: none; }
   line-height: 0.9; letter-spacing: -0.05em;
   max-width: 620px;
 }
-.hero h1 + .btn { margin-top: 110px; }
+.hero h1 + .btn { margin-top: 110px; padding: 10px 22px; font-size: 0.9rem; border-radius: 10px; }  /* smaller View Projects button */
 /* Hero shows right away with a CSS-only fade (does not wait for script.js) */
 .hero-in { animation: heroIn 0.5s ease both; }
 @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
