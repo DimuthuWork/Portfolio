@@ -126,8 +126,7 @@ document.getElementById("contactForm")?.addEventListener("submit", (e) => {
   const message = document.getElementById("message").value;
   const subject = encodeURIComponent("Portfolio message from " + name);
   const body = encodeURIComponent(message + "\n\nFrom: " + name + " (" + email + ")");
-  // EDIT: put your real email here
-  window.location.href = `mailto:your@email.com?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:dimuthuekanayaka1120@gmail.com?subject=${subject}&body=${body}`;
 });
 
 observeReveals();
