@@ -139,7 +139,7 @@
         "pdf": "docs/bug-bounty/Report-10.pdf"
       }
     ],
-    "details": "Ten web security bug bounty reports I wrote for the IE2062 Web Security module at SLIIT. I tested subdomains of OPPO and Truecaller with Nmap, OWASP ZAP, Burp Suite, Netsparker and Nikto, then confirmed each finding by hand.\n\nThe findings include weak TLS ciphers, missing HSTS, clickjacking and CSP problems, PII disclosure, verbose errors and outdated JavaScript libraries. Risk levels: 1 Critical, 2 High, 6 Medium and 1 Low. Each report has the impact, steps to reproduce, a proof of concept and a fix."
+    "details": "Ten bug bounty reports on OPPO and Truecaller subdomains, from weak TLS ciphers to an outdated Lodash library. I tested each target with Nmap, OWASP ZAP, Burp Suite, Netsparker and Nikto, then confirmed each finding by hand.\n\nThe findings include weak TLS ciphers, missing HSTS, clickjacking and CSP problems, PII disclosure, verbose errors and outdated JavaScript libraries.\n\nRisk levels: 1 Critical, 2 High, 6 Medium and 1 Low. Each report has the impact, steps to reproduce, a proof of concept and a fix."
   },
   {
     "id": "network-vulnerability-scanner",
