@@ -202,9 +202,8 @@ ul { list-style: none; }
 .risk-low { color: #7fe0a8; border-color: rgba(127, 224, 168, 0.45); }
 
 /* Contact */
-.contact-note { color: var(--muted); margin: -24px 0 40px; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
-.email { font-family: var(--font-head); font-size: clamp(1.2rem, 3vw, 1.8rem); border-bottom: 2px solid var(--accent); }
+.email { font-family: var(--font-head); font-size: clamp(1.2rem, 3vw, 1.8rem); border-bottom: 2px solid var(--accent); overflow-wrap: anywhere; }
 .socials { display: flex; gap: 24px; margin-top: 28px; }
 .socials a { color: var(--muted); }
 .socials a:hover { color: var(--accent); }
