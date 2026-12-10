@@ -203,12 +203,13 @@ ul { list-style: none; }
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
-/* Email, LinkedIn and GitHub: one under the other, all the same size */
+/* Gmail, LinkedIn and GitHub: one under the other, all the same size */
 .contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
 .contact-link {
   font-family: var(--font-head); font-size: clamp(1.1rem, 1.9vw, 1.5rem);
-  border-bottom: 2px solid var(--accent); overflow-wrap: anywhere; transition: color 0.2s ease;
+  overflow-wrap: anywhere; transition: color 0.2s ease;
 }
+.contact-email { border-bottom: 2px solid var(--accent); }  /* underline only under the Gmail */
 .contact-link:hover { color: var(--accent); }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
 form { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
