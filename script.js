@@ -77,6 +77,7 @@ function projectDetail(p) {
   const main = `
       ${p.image ? `<img src="${p.image}" alt="${p.title}" />` : ""}
       <p>${p.details || p.description}</p>
+      ${p.room ? `<a class="btn" href="${p.room}" target="_blank" rel="noopener">View on TryHackMe &rarr;</a>` : ""}
       ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub &rarr;</a>` : ""}
       ${p.pdf ? `<a class="btn" href="${p.pdf}" target="_blank" rel="noopener">View PDF Report &rarr;</a>` : ""}`;
   const head = `
