@@ -171,7 +171,6 @@ ul { list-style: none; }
 }
 
 /* Project reports list (PDF links with risk levels) */
-.reports-title { font-family: var(--font-head); font-size: 1.6rem; margin-bottom: 16px; }
 .reports { display: grid; gap: 10px; }
 .report {
   display: flex; align-items: center; gap: 16px; padding: 14px 18px;
