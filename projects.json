@@ -183,44 +183,5 @@
       "height": 1563
     },
     "details": "A QR / invoice based payment portal built as a Cyber Security project around a QR Code Integrity Verification System. Instead of sending a user straight to payment after a scan, it adds several verification layers to stop tampered QR codes and fraudulent redirection.\n\nThe flow runs through a device and identity check, invoice generation, admin approval from a dashboard, a one-time password (OTP) emailed to the user, and only then redirection to payment. Every scan, OTP attempt and transaction is logged for a traceable audit trail.\n\nThe backend is Node.js and Express with Nodemailer for OTP email; the front end is a payment page and a live admin dashboard that shows invoices, verified and pending counts and blocked attempts. Other features include session timeout protection, rate limiting, CAPTCHA and device fingerprinting.\n\nThe report on the right is the project proposal: background, literature survey, research gap and problem, objectives, methodology, the user-flow diagram and the project timeline."
-  },
-  {
-    "id": "network-vulnerability-scanner",
-    "title": "Network Vulnerability Scanner",
-    "description": "A Python tool that scans a network for open ports and common misconfigurations.",
-    "tools": [
-      "Python",
-      "Nmap",
-      "Linux"
-    ],
-    "image": "",
-    "link": "https://github.com/",
-    "details": "A Python tool that scans a network for open ports and common misconfigurations."
-  },
-  {
-    "id": "home-lab-soc",
-    "title": "Home Lab SOC Setup",
-    "description": "A virtual home lab for log collection, monitoring and basic incident detection.",
-    "tools": [
-      "Wazuh",
-      "VirtualBox",
-      "Kali Linux"
-    ],
-    "image": "",
-    "link": "https://github.com/",
-    "details": "A virtual home lab for log collection, monitoring and basic incident detection."
-  },
-  {
-    "id": "ctf-write-ups",
-    "title": "CTF Write-ups",
-    "description": "Step-by-step write-ups of Capture The Flag challenges across web, crypto and forensics.",
-    "tools": [
-      "Burp Suite",
-      "Wireshark",
-      "Python"
-    ],
-    "image": "",
-    "link": "https://github.com/",
-    "details": "Step-by-step write-ups of Capture The Flag challenges across web, crypto and forensics."
   }
 ]
