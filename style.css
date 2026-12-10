@@ -1,3 +1,13 @@
+/* ===== FONTS: hosted on this site (faster than Google Fonts) ===== */
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fonts/inter.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url("fonts/space-grotesk.woff2") format("woff2");
+}
+
 /* ===== THEME: change colors and fonts here ===== */
 :root {
   --bg: #05070d;
@@ -85,6 +95,10 @@ ul { list-style: none; }
   max-width: 620px;
 }
 .hero h1 + .hero-sub { margin-top: 28px; }
+/* Hero shows right away with a CSS-only fade (does not wait for script.js) */
+.hero-in { animation: heroIn 0.5s ease both; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-in { animation: none; } }
 .hero-sub { color: var(--muted); max-width: 520px; margin: 28px 0 36px; font-size: 1.1rem; }
 .btn {
   display: inline-block; cursor: pointer;
