@@ -145,7 +145,7 @@ ul { list-style: none; }
 .page { padding-top: 130px; min-height: 85vh; border-top: 0; }
 .detail { max-width: 760px; margin-top: 32px; }
 .detail .section-title { margin-bottom: 20px; }
-.detail img { width: 100%; border-radius: 18px; margin-bottom: 24px; }
+.detail img { width: 100%; height: auto; border-radius: 18px; margin-bottom: 24px; }
 .detail p { color: var(--muted); font-size: 1.1rem; margin-bottom: 32px; white-space: pre-line; }
 
 /* Project documents (scrollable pages beside the screenshot) */
@@ -206,7 +206,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 .footer { padding: 32px 6vw; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
 
 /* Scroll reveal */
-.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 
 /* ===== MOBILE ===== */

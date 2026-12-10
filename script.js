@@ -32,7 +32,7 @@ function projectCard(p) {
   return `
       <article class="card reveal">
         <a class="card-img" href="${url}">
-          ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" />` : p.title.charAt(0)}
+          ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async" width="960" height="540" />` : p.title.charAt(0)}
         </a>
         <div class="card-body">
           <h3><a href="${url}">${p.title}</a></h3>
@@ -43,13 +43,13 @@ function projectCard(p) {
       </article>`;
 }
 
-// Optional "docs" in projects.json: page images (01.jpg, 02.jpg ...) shown in a scrollable box
+// Optional "docs" in projects.json: page images (01.webp, 02.webp ...) shown in a scrollable box
 // "pages" is the last page number; optional "start" is the first page to show (default 1)
 function projectDocs(d) {
   const first = d.start || 1;
   const pages = Array.from({ length: d.pages - first + 1 }, (_, i) => {
-    const src = `${d.folder}/${String(first + i).padStart(2, "0")}.jpg?v=2`; // change v when page images are replaced
-    return `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${d.title}, page ${i + 1}" loading="lazy" width="1105" height="${d.height || 1430}" /></a>`;
+    const src = `${d.folder}/${String(first + i).padStart(2, "0")}.webp`; // page images are 01.webp, 02.webp ...
+    return `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${d.title}, page ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async" width="1105" height="${d.height || 1430}" /></a>`;
   }).join("");
   return `
       <aside class="docs">
@@ -77,7 +77,7 @@ function projectReports(list) {
 
 function projectDetail(p) {
   const main = `
-      ${p.image ? `<img src="${p.image}" alt="${p.title}" />` : ""}
+      ${p.image ? `<img src="${p.image}" alt="${p.title}" fetchpriority="high" width="960" height="540" />` : ""}
       <p>${p.details || p.description}</p>
       ${p.room ? `<a class="btn" href="${p.room}" target="_blank" rel="noopener">View on TryHackMe &rarr;</a>` : ""}
       ${p.link ? `<a class="btn" href="${p.link}" target="_blank" rel="noopener">View on GitHub &rarr;</a>` : ""}
@@ -90,13 +90,17 @@ function projectDetail(p) {
   return side ? `<div class="detail-grid"><div>${head}${main}</div>${side}</div>` : head + main;
 }
 
+const PROJECTS_VERSION = 2;
+
 async function loadProjects() {
   const grid = document.getElementById("projectGrid");
   const detail = document.getElementById("projectDetail");
   const target = grid || detail;
   if (!target) return;
   try {
-    const res = await fetch(`projects.json?t=${Date.now()}`);
+    // Browsers can cache projects.json now. After editing projects.json, change PROJECTS_VERSION
+    // here AND in the <link rel="preload"> line of index.html, projects.html and project.html.
+    const res = await fetch(`projects.json?v=${PROJECTS_VERSION}`);
     const projects = await res.json();
     if (grid) {
       grid.innerHTML = projects.map(projectCard).join("");
