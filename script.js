@@ -44,9 +44,11 @@ function projectCard(p) {
 }
 
 // Optional "docs" in projects.json: page images (01.jpg, 02.jpg ...) shown in a scrollable box
+// "pages" is the last page number; optional "start" is the first page to show (default 1)
 function projectDocs(d) {
-  const pages = Array.from({ length: d.pages }, (_, i) => {
-    const src = `${d.folder}/${String(i + 1).padStart(2, "0")}.jpg?v=2`; // change v when page images are replaced
+  const first = d.start || 1;
+  const pages = Array.from({ length: d.pages - first + 1 }, (_, i) => {
+    const src = `${d.folder}/${String(first + i).padStart(2, "0")}.jpg?v=2`; // change v when page images are replaced
     return `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${d.title}, page ${i + 1}" loading="lazy" width="1105" height="${d.height || 1430}" /></a>`;
   }).join("");
   return `
