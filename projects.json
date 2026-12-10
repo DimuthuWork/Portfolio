@@ -66,7 +66,7 @@
   {
     "id": "bug-bounty-reports",
     "title": "10 Bug Bounty & Vulnerability Research",
-    "description": "Ten bug bounty reports on OPPO and Truecaller subdomains, from weak TLS ciphers to an outdated Lodash library.",
+    "description": "Ten bug bounty reports on OPPO and Truecaller subdomains, from weak TLS ciphers to an outdated Lodash library. I tested each target with Nmap, OWASP ZAP, Burp Suite, Netsparker and Nikto. The findings include HSTS, clickjacking and CSP issues, PII disclosure and outdated libraries, rated 1 Critical, 2 High, 6 Medium and 1 Low. Each report covers the impact, steps to reproduce, a proof of concept and a fix.",
     "tools": [
       "Nmap",
       "OWASP ZAP",
