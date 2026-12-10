@@ -10,7 +10,7 @@
       "HTML",
       "CSS"
     ],
-    "image": "images/skyshop-hub.jpg",
+    "image": "images/skyshop-hub.webp",
     "link": "https://github.com/DimuthuWork/Online-Shopping-Mall-SkyShop-Hub-",
     "docs": {
       "title": "Use Case Diagram & Case Scenarios",
@@ -31,9 +31,9 @@
       "SSH",
       "BIND9"
     ],
-    "image": "images/snp-linux.jpg?v=2",
+    "image": "images/snp-linux.webp",
     "link": "",
-    "pdf": "docs/Linux-Basics-Network-Services-and-Security.pdf?v=2",
+    "pdf": "docs/Linux-Basics-Network-Services-and-Security.pdf?v=3",
     "docs": {
       "title": "Project Report",
       "folder": "images/snp-linux-report",
@@ -53,9 +53,9 @@
       "IAM",
       "Encryption"
     ],
-    "image": "images/cloud-security.jpg?v=2",
+    "image": "images/cloud-security.webp",
     "link": "",
-    "pdf": "docs/The-Evolution-and-Future-of-Cloud-Security.pdf?v=2",
+    "pdf": "docs/The-Evolution-and-Future-of-Cloud-Security.pdf?v=3",
     "docs": {
       "title": "Project Report",
       "folder": "images/cloud-security-report",
@@ -77,7 +77,7 @@
       "Nikto",
       "curl"
     ],
-    "image": "images/bug-bounty.jpg",
+    "image": "images/bug-bounty.webp",
     "link": "",
     "reports": [
       {
@@ -154,7 +154,7 @@
       "InfinityFree",
       "TryHackMe"
     ],
-    "image": "images/thm-file-upload.jpg",
+    "image": "images/thm-file-upload.webp",
     "room": "https://tryhackme.com/jr/fileuploading5V",
     "link": "https://github.com/DimuthuWork/File_uploading1",
     "docs": {
@@ -177,7 +177,7 @@
       "OTP",
       "JavaScript"
     ],
-    "image": "images/secure-payment-portal.jpg",
+    "image": "images/secure-payment-portal.webp",
     "link": "https://github.com/DimuthuWork/SECURE-Payment-Portal",
     "docs": {
       "title": "Project Proposal Report",

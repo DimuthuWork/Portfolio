@@ -1,3 +1,13 @@
+/* ===== FONTS: hosted on this site (faster than Google Fonts) ===== */
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fonts/inter.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url("fonts/space-grotesk.woff2") format("woff2");
+}
+
 /* ===== THEME: change colors and fonts here ===== */
 :root {
   --bg: #05070d;
@@ -85,6 +95,10 @@ ul { list-style: none; }
   max-width: 620px;
 }
 .hero h1 + .hero-sub { margin-top: 28px; }
+/* Hero shows right away with a CSS-only fade (does not wait for script.js) */
+.hero-in { animation: heroIn 0.5s ease both; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-in { animation: none; } }
 .hero-sub { color: var(--muted); max-width: 520px; margin: 28px 0 36px; font-size: 1.1rem; }
 .btn {
   display: inline-block; cursor: pointer;
@@ -145,7 +159,7 @@ ul { list-style: none; }
 .page { padding-top: 130px; min-height: 85vh; border-top: 0; }
 .detail { max-width: 760px; margin-top: 32px; }
 .detail .section-title { margin-bottom: 20px; }
-.detail img { width: 100%; border-radius: 18px; margin-bottom: 24px; }
+.detail img { width: 100%; height: auto; border-radius: 18px; margin-bottom: 24px; }
 .detail p { color: var(--muted); font-size: 1.1rem; margin-bottom: 32px; white-space: pre-line; }
 
 /* Project documents (scrollable pages beside the screenshot) */
@@ -188,12 +202,16 @@ ul { list-style: none; }
 .risk-low { color: #7fe0a8; border-color: rgba(127, 224, 168, 0.45); }
 
 /* Contact */
-.contact-note { color: var(--muted); margin: -24px 0 40px; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
-.email { font-family: var(--font-head); font-size: clamp(1.2rem, 3vw, 1.8rem); border-bottom: 2px solid var(--accent); }
-.socials { display: flex; gap: 24px; margin-top: 28px; }
-.socials a { color: var(--muted); }
-.socials a:hover { color: var(--accent); }
+/* Gmail, LinkedIn and GitHub: one under the other, all the same size */
+.contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.contact-link {
+  font-family: var(--font-head); font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+  overflow-wrap: anywhere; transition: color 0.2s ease;
+}
+.contact-email { border-bottom: 2px solid var(--accent); }  /* underline only under the Gmail */
+.contact-link:hover { color: var(--accent); }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
 form { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 input, textarea {
   width: 100%; padding: 14px 18px; border-radius: 12px;
@@ -206,7 +224,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 .footer { padding: 32px 6vw; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
 
 /* Scroll reveal */
-.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 
 /* ===== MOBILE ===== */

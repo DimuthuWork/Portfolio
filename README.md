@@ -33,7 +33,14 @@ The project list is loaded with `fetch`, so open the site through a local server
 - **Name, bio, skills:** edit `index.html` (look for the `EDIT` comments)
 - **Colors and fonts:** edit the `:root` block at the top of `style.css`
 - **Projects:** add an entry to `projects.json` with a unique `id` (`details` is the long text on the project page)
-- **Email:** change `your@email.com` in `index.html` and `script.js`
+- **Email:** change `dimuthuekanayaka1120@gmail.com` in `index.html` and `script.js`
+- **After editing `projects.json`:** raise `PROJECTS_VERSION` in `script.js` and the `projects.json?v=` number in the `<link rel="preload">` line of the 3 HTML files, so visitors get the new list
+
+
+## Images (keep the site fast)
+- Use **WebP** images, not JPG or PNG. Card images: about 960px wide. Report pages: about 1105px wide.
+- Report page images go in their folder as `01.webp`, `02.webp` ...
+- To convert a JPG: `cwebp -q 75 01.jpg -o 01.webp`, or use https://squoosh.app
 
 
 ## Deploy with GitHub Pages
