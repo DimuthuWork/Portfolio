@@ -77,9 +77,8 @@ ul { list-style: none; }
   position: relative;
 }
 .eyebrow {
-  color: var(--accent-2);
+  color: #4ade80;  /* green letters only; border and background stay purple */
   font-weight: 500;
-  margin-bottom: 16px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-size: 0.72rem;
@@ -88,13 +87,15 @@ ul { list-style: none; }
   background: rgba(131, 109, 220, 0.08);
   border: 1px solid rgba(169, 140, 255, 0.25);
 }
+/* Top-right corner of the hero */
+.hero .eyebrow { position: absolute; top: 110px; right: 6vw; }
 .hero h1 {
   font-family: var(--font-head);
   font-size: clamp(2.8rem, 9vw, 7rem);
   line-height: 0.9; letter-spacing: -0.05em;
   max-width: 620px;
 }
-.hero h1 + .btn { margin-top: 40px; }
+.hero h1 + .btn { margin-top: 110px; padding: 10px 22px; font-size: 0.9rem; border-radius: 10px; }  /* smaller View Projects button */
 /* Hero shows right away with a CSS-only fade (does not wait for script.js) */
 .hero-in { animation: heroIn 0.5s ease both; }
 @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
