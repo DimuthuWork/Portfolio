@@ -164,6 +164,27 @@
     "details": "A hands-on TryHackMe room I designed and published to teach insecure file upload. It simulates a real web application whose file upload form has weak validation, and walks a learner through exploiting it.\n\nI built the vulnerable site (index.html, upload.php, test.php) so that it accepts a PHP file, hosted it on InfinityFree, then created and published the room on TryHackMe with the task, objective and a capture-the-flag goal.\n\nTo solve it, the learner uploads a PHP web shell, reaches it in the files directory to gain remote code execution, and submits the hidden flag as proof. The room covers insecure file uploads, MIME and extension bypass, server-side validation flaws, remote code execution and basic web shell usage.\n\nThe report on the right documents the whole build: creating the vulnerable site, setting up the host, publishing the room and the write-up, and a short reflection."
   },
   {
+    "id": "secure-payment-portal",
+    "title": "Secure Payment Portal (QR Verification System)",
+    "description": "A payment portal that adds a multi-layer verification flow (device check, OTP, admin approval and activity logging) to reduce QR code tampering and payment fraud.",
+    "tools": [
+      "Node.js",
+      "Express",
+      "Nodemailer",
+      "OTP",
+      "JavaScript"
+    ],
+    "image": "images/secure-payment-portal.jpg",
+    "link": "https://github.com/DimuthuWork/SECURE-Payment-Portal",
+    "docs": {
+      "title": "Project Proposal Report",
+      "folder": "images/secure-payment-portal",
+      "pages": 9,
+      "height": 1563
+    },
+    "details": "A QR / invoice based payment portal built as a Cyber Security project around a QR Code Integrity Verification System. Instead of sending a user straight to payment after a scan, it adds several verification layers to stop tampered QR codes and fraudulent redirection.\n\nThe flow runs through a device and identity check, invoice generation, admin approval from a dashboard, a one-time password (OTP) emailed to the user, and only then redirection to payment. Every scan, OTP attempt and transaction is logged for a traceable audit trail.\n\nThe backend is Node.js and Express with Nodemailer for OTP email; the front end is a payment page and a live admin dashboard that shows invoices, verified and pending counts and blocked attempts. Other features include session timeout protection, rate limiting, CAPTCHA and device fingerprinting.\n\nThe report on the right is the project proposal: background, literature survey, research gap and problem, objectives, methodology, the user-flow diagram and the project timeline."
+  },
+  {
     "id": "network-vulnerability-scanner",
     "title": "Network Vulnerability Scanner",
     "description": "A Python tool that scans a network for open ports and common misconfigurations.",
