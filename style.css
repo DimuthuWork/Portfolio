@@ -158,6 +158,9 @@ ul { list-style: none; }
 /* About */
 .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
 .about-grid p { color: var(--muted); font-size: 1.15rem; }
+.about-text p + p { margin-top: 1em; }
+/* small raised letters, e.g. 4th (does not push the lines apart) */
+sup { font-size: 0.62em; line-height: 0; vertical-align: super; margin-left: 1px; }
 .tags { display: flex; flex-wrap: wrap; gap: 10px; }
 .tags li {
   padding: 8px 18px; border: 1px solid var(--border); border-radius: 999px;
