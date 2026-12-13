@@ -131,3 +131,48 @@ document.getElementById("contactForm")?.addEventListener("submit", (e) => {
 
 observeReveals();
 loadProjects();
+
+// ===== Dark / light theme toggle =====
+// First visit: follows the browser/OS setting. After a click, the choice is saved.
+(function () {
+  const root = document.documentElement;
+  const btn = document.getElementById("themeToggle");
+  const media = matchMedia("(prefers-color-scheme: light)");
+  const metaColor = document.querySelector('meta[name="theme-color"]');
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function apply(theme) {
+    root.setAttribute("data-theme", theme);
+    if (metaColor) metaColor.content = theme === "light" ? "#f4f2fb" : "#05070d";
+    if (btn) btn.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+  }
+  apply(root.getAttribute("data-theme") || (media.matches ? "light" : "dark"));
+
+  // If the user has not picked a theme, follow OS changes live
+  media.addEventListener("change", (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (_) {}
+    if (!saved) apply(e.matches ? "light" : "dark");
+  });
+
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    try { localStorage.setItem("theme", next); } catch (_) {}
+
+    // Circle grows out from the button
+    const r = btn.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    root.style.setProperty("--tx", x + "px");
+    root.style.setProperty("--ty", y + "px");
+    root.style.setProperty("--tr", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+
+    if (document.startViewTransition && !reduceMotion.matches) {
+      document.startViewTransition(() => apply(next));
+    } else {
+      root.classList.add("theme-fade");
+      apply(next);
+      setTimeout(() => root.classList.remove("theme-fade"), 450);
+    }
+  });
+})();
