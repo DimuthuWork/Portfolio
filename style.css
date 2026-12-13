@@ -159,7 +159,7 @@ ul { list-style: none; }
 .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
 .about-grid p { color: var(--muted); font-size: 1.15rem; }
 .about-text p + p { margin-top: 1em; }
-.about-grid.about-solo { grid-template-columns: minmax(0, 820px); }  /* text only, no skills column */
+.about-grid.about-solo { grid-template-columns: 1fr; }  /* text only: use the full width */
 /* small raised letters, e.g. 4th (does not push the lines apart) */
 sup { font-size: 0.62em; line-height: 0; vertical-align: super; margin-left: 1px; }
 .tags { display: flex; flex-wrap: wrap; gap: 10px; }
