@@ -26,7 +26,7 @@
     radial-gradient(circle at 80% 25%, rgba(169, 140, 255, 0.22), transparent 18%),
     radial-gradient(circle at 25% 20%, rgba(93, 82, 163, 0.14), transparent 18%),
     linear-gradient(180deg, #04060b 0%, #060912 100%);
-  --grid-line: rgba(255,255,255,0.03);
+  --grid-line: rgba(255,255,255,0.04);
   --nav-bg: rgba(7, 9, 16, 0.7);
   --btn-bg: rgba(255, 255, 255, 0.04);
   --btn-border: rgba(255,255,255,0.12);
@@ -38,24 +38,25 @@
 
 /* ===== LIGHT THEME ===== */
 :root[data-theme="light"] {
-  --bg: #f4f2fb;
+  --bg: #f6f7fb;
   --bg-soft: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.8);
-  --text: #14141f;
-  --muted: #555a78;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --text: #12131c;
+  --muted: #464b66;
   --accent: #6a4be0;
   --accent-2: #5236c9;
-  --border: rgba(106, 75, 224, 0.18);
+  --border: rgba(106, 75, 224, 0.16);
   --glow: rgba(106, 75, 224, 0.25);
+  /* cool off-white with one soft purple glow (no peach) */
   --page-bg:
-    radial-gradient(circle at 80% 25%, rgba(169, 140, 255, 0.28), transparent 20%),
-    radial-gradient(circle at 25% 20%, rgba(255, 196, 140, 0.22), transparent 20%),
-    linear-gradient(180deg, #faf9ff 0%, #f1eefb 100%);
-  --grid-line: rgba(20, 20, 40, 0.05);
-  --nav-bg: rgba(250, 249, 255, 0.75);
-  --btn-bg: rgba(255, 255, 255, 0.7);
-  --btn-border: rgba(20, 20, 40, 0.12);
-  --card-img-bg: linear-gradient(135deg, #ece9f6, #dcd7ee);
+    radial-gradient(circle at 80% 25%, rgba(140, 110, 255, 0.20), transparent 22%),
+    radial-gradient(circle at 20% 15%, rgba(120, 140, 255, 0.10), transparent 22%),
+    linear-gradient(180deg, #f8f9fc 0%, #f1f2f8 100%);
+  --grid-line: rgba(40, 40, 90, 0.06);
+  --nav-bg: rgba(248, 249, 252, 0.8);
+  --btn-bg: rgba(255, 255, 255, 0.85);
+  --btn-border: rgba(106, 75, 224, 0.22);
+  --card-img-bg: linear-gradient(135deg, #ece9fb, #dcd6f5);
   --eyebrow: #15803d;
   --risk-critical: #d61f45; --risk-high: #c2560f; --risk-medium: #a07800; --risk-low: #18864b;
   color-scheme: light;
@@ -284,6 +285,34 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .section { padding: 70px 6vw; }
 }
+
+/* ===== ACCENTS (both themes) ===== */
+/* "Ekanayaka" in the hero: purple gradient letters */
+.grad {
+  background: linear-gradient(90deg, var(--accent-2), var(--accent) 55%, #7c5cff);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+:root[data-theme="light"] .grad { background-image: linear-gradient(90deg, #5236c9, #7b55f0 55%, #a06bff); }
+/* short purple line under each section title */
+.section > .section-title::after {
+  content: ""; display: block; width: 72px; height: 4px; margin-top: 16px;
+  border-radius: 4px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 25%, transparent));
+}
+
+/* ===== LIGHT THEME: cards, tags and inputs get depth ===== */
+:root[data-theme="light"] .card {
+  box-shadow: 0 1px 2px rgba(20, 20, 50, 0.04), 0 10px 28px rgba(80, 60, 180, 0.07);
+}
+:root[data-theme="light"] .card:hover { box-shadow: 0 18px 40px rgba(106, 75, 224, 0.16); }
+:root[data-theme="light"] .card-tools span { background: rgba(106, 75, 224, 0.08); color: var(--accent-2); }
+:root[data-theme="light"] .report,
+:root[data-theme="light"] .docs-scroll,
+:root[data-theme="light"] input,
+:root[data-theme="light"] textarea { box-shadow: 0 6px 18px rgba(80, 60, 180, 0.05); }
+:root[data-theme="light"] .btn { box-shadow: 0 4px 14px rgba(80, 60, 180, 0.08); }
+:root[data-theme="light"] .btn:hover { box-shadow: 0 12px 28px rgba(106, 75, 224, 0.2); }
+:root[data-theme="light"] .eyebrow { background: rgba(106, 75, 224, 0.07); border-color: rgba(106, 75, 224, 0.25); }
 
 /* ===== THEME TOGGLE (sun <-> moon) ===== */
 .theme-toggle {
